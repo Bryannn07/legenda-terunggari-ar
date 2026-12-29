@@ -1,0 +1,13 @@
+# OS & Editor junk files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Editor folders
+.vscode/
+.idea/
+
+# Temporary archives
+*.zip
+*.rar

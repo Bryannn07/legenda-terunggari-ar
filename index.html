@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Legenda Terunggari — Buku Cerita AR</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23154745'/%3E%3Cpath d='M32 13C24 25 18 32 18 40a14 14 0 0 0 28 0c0-8-6-15-14-27z' fill='%236FD6CC'/%3E%3Ccircle cx='28' cy='38' r='3.5' fill='%23FCF7E8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./libs/mindar/mindar-image-three.prod.js"></script>
+  <script src="./main.js" type="module"></script>
+</head>
+<body>
+  <!-- =====================================================================
+       VIEW 1: STORYBOOK WELCOME SCREEN (Shown immediately after QR scan)
+       ===================================================================== -->
+  <div id="welcome-view">
+    <header class="welcome-header">
+      <div class="brand-chip">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>UMSKAL • Studio 2 AR</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Pilih Suara / Select Narrator Language">
+        <button type="button" class="lang-btn" data-lang-btn="ms" aria-pressed="true">BM</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang-btn="sg" aria-pressed="false">Sungai</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge" data-i18n="badge">Cerita Rakyat Borneo • Sabah</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Legenda Terunggari</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Penjaga Sungai Kinabatangan</p>
+          <p class="hero-lead" data-i18n="heroLead">
+            Hidupkan kisah warisan Sabah melalui 12 dunia 3D interaktif, kesan bunyi hutan hujan, dan suara pencerita Bahasa Melayu, English &amp; Bahasa Sungai.
+          </p>
+
+          <!-- Pre-scan Narrator Voice Picker -->
+          <div class="voice-picker-block">
+            <span class="voice-picker-label" data-i18n="voicePickerLabel">Pilih Suara Pencerita Sebelum Imbas:</span>
+            <div class="voice-pill-grid" role="group" aria-label="Pilih Suara Pencerita">
+              <button type="button" class="voice-chip" data-lang-btn="ms" aria-pressed="true">
+                <span class="voice-chip-name">Bahasa Melayu</span>
+                <span class="voice-chip-tag">BM</span>
+              </button>
+              <button type="button" class="voice-chip" data-lang-btn="en" aria-pressed="false">
+                <span class="voice-chip-name">English</span>
+                <span class="voice-chip-tag">EN</span>
+              </button>
+              <button type="button" class="voice-chip" data-lang-btn="sg" aria-pressed="false">
+                <span class="voice-chip-name">Bahasa Sungai</span>
+                <span class="voice-chip-tag">Kinabatangan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <button type="button" id="btn-start-ar" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span data-i18n="startArBtn">Mula Imbas Buku (AR)</span>
+            </button>
+
+            <button type="button" id="btn-open-explorer" class="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+              <span data-i18n="exploreBtn">Teroka Dunia 3D</span>
+            </button>
+
+            <button type="button" id="btn-open-guide" class="btn btn-ghost">
+              <span data-i18n="guideBtn">Cara Guna</span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="cover-frame">
+          <img
+            src="./assets/targets/storybook_pages/cover.jpg"
+            alt="Kulit buku cerita Legenda Terunggari: Penjaga Sungai Kinabatangan"
+            class="cover-img"
+            width="900"
+            height="1279"
+            fetchpriority="high"
+          >
+        </figure>
+      </section>
+
+      <section class="steps-section">
+        <h2 class="steps-heading" data-i18n="stepsHeading">3 Langkah Mudah</h2>
+        <ol class="steps-list">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3 data-i18n="step1Title">Pilih Suara &amp; Kamera</h3>
+              <p data-i18n="step1Desc">Pilih suara BM, English, atau Bahasa Sungai &amp; benarkan kamera.</p>
+            </div>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3 data-i18n="step2Title">Imbas Halaman 1–12</h3>
+              <p data-i18n="step2Desc">Halakan kamera ke mana-mana ilustrasi buku di tempat terang.</p>
+            </div>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3 data-i18n="step3Title">Putar, Zum &amp; Sentuh</h3>
+              <p data-i18n="step3Desc">Seret 360°, cubit untuk besarkan/kecilkan 3D, dan ketik watak!</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      <p data-i18n="footerCredit">IT32603 Realiti Diperkaya (Studio 2) • FKI, Universiti Malaysia Sabah Kampus Antarabangsa Labuan</p>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: LIVE MINDAR BOOK SCANNER (All 12 Storybook Targets + Live Camera)
+       ===================================================================== -->
+  <section id="ar-view" class="immersive-view immersive-view--ar" aria-label="Pengimbas Buku AR" hidden>
+    <div id="ar-container"></div>
+
+    <div class="hud-stack">
+      <div class="hud-top">
+        <div class="hud-group">
+          <button type="button" id="ar-btn-home" class="hud-btn">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="homeBtn">Utama</span>
+          </button>
+          <button type="button" id="ar-btn-explorer" class="hud-btn">
+            <span data-i18n="explorerBtnShort">Dunia 3D</span>
+          </button>
+        </div>
+
+        <div class="hud-group">
+          <div class="lang-switch lang-switch--dark" role="group" aria-label="Pilih Suara / Select Narrator Language">
+            <button type="button" class="lang-btn" data-lang-btn="ms" aria-pressed="true">BM</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="sg" aria-pressed="false">Sungai</button>
+          </div>
+          <button type="button" id="ar-btn-mute" class="hud-btn" aria-pressed="false" data-mute-btn>
+            <span data-mute-label>Senyap</span>
+          </button>
+          <button type="button" id="ar-btn-help" class="hud-btn" aria-label="Panduan Imbasan AR">?</button>
+        </div>
+      </div>
+
+      <!-- Optional Quick Target Lock (Auto scans all 12; tap 1-12 to lock strictly to one page!) -->
+      <nav class="page-strip-wrap" aria-label="Kunci Sasaran Halaman AR">
+        <div id="ar-page-strip" class="page-strip page-strip--ar"></div>
+      </nav>
+
+      <!-- Live AR Transform Controls (Shown when a 3D scene is active over a marker!) -->
+      <div id="ar-transform-bar" class="ar-transform-bar" role="group" aria-label="Kawalan Saiz dan Putaran 3D" hidden>
+        <button type="button" id="ar-btn-zoom-out" class="ar-ctrl-btn" aria-label="Kecilkan 3D / Zoom Out">−</button>
+        <button type="button" id="ar-btn-reset-transform" class="ar-ctrl-btn ar-ctrl-btn--readout" aria-label="Tetapkan Semula Saiz dan Putaran 3D">
+          <span id="ar-scale-readout">100%</span>
+          <span aria-hidden="true">↺</span>
+        </button>
+        <button type="button" id="ar-btn-zoom-in" class="ar-ctrl-btn" aria-label="Besarkan 3D / Zoom In">+</button>
+        <span class="ar-ctrl-hint" data-i18n="arGestureHint">Seret 360° • Cubit zum</span>
+      </div>
+    </div>
+
+    <div id="scan-guide" class="scan-guide">
+      <div class="scan-frame" aria-hidden="true">
+        <span class="scan-corner scan-corner--tl"></span>
+        <span class="scan-corner scan-corner--tr"></span>
+        <span class="scan-corner scan-corner--bl"></span>
+        <span class="scan-corner scan-corner--br"></span>
+        <span class="scan-beam"></span>
+      </div>
+      <div id="scan-pill-text" class="scan-pill" data-i18n="scanningHint">
+        Halakan kamera ke ilustrasi buku (Halaman 1–12) di tempat terang...
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: INTERACTIVE 360° 3D STORYBOOK EXPLORER (All 12 3D Dioramas!)
+       ===================================================================== -->
+  <section id="explorer-view" class="immersive-view" aria-label="Teroka Dunia 3D" hidden>
+    <div id="explorer-canvas-wrap"></div>
+
+    <div id="explorer-illustration-stage" class="page-illustration-stage" hidden>
+      <div class="illustration-card">
+        <img id="explorer-page-img" src="" alt="" width="1000" height="1421">
+      </div>
+      <div class="coming-soon-tag" data-i18n="comingSoonBadge">Model 3D Akan Datang</div>
+    </div>
+
+    <div class="hud-stack">
+      <div class="hud-top">
+        <div class="hud-group">
+          <button type="button" id="exp-btn-home" class="hud-btn">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="homeBtn">Utama</span>
+          </button>
+          <button type="button" id="exp-btn-ar" class="hud-btn hud-btn--accent">
+            <span data-i18n="arBtnShort">Imbas AR</span>
+          </button>
+          <button type="button" id="exp-btn-reset" class="hud-btn">
+            <span data-i18n="resetCam">Tetapkan Semula</span>
+          </button>
+        </div>
+
+        <div class="hud-group">
+          <div class="lang-switch lang-switch--dark" role="group" aria-label="Pilih Suara / Select Narrator Language">
+            <button type="button" class="lang-btn" data-lang-btn="ms" aria-pressed="true">BM</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="sg" aria-pressed="false">Sungai</button>
+          </div>
+          <button type="button" id="exp-btn-mute" class="hud-btn" aria-pressed="false" data-mute-btn>
+            <span data-mute-label>Senyap</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="page-strip-wrap" aria-label="Pilih Halaman Buku">
+        <div id="explorer-page-strip" class="page-strip"></div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SHARED FLOATING OVERLAYS (Loading Pill, Tap Bubble & Story Audio Dock)
+       ===================================================================== -->
+  <div id="loading-pill" class="floating-pill" hidden></div>
+  <div id="tap-bubble" class="floating-pill" hidden></div>
+
+  <aside id="story-dock" class="story-dock" aria-label="Penceritaan Halaman" hidden>
+    <div class="story-dock-head">
+      <div class="story-page-meta">
+        <span id="dock-page-tag" class="page-tag">Halaman 1</span>
+        <h2 id="dock-title" class="story-title">Kampung Kinabatangan</h2>
+      </div>
+      <button type="button" id="dock-toggle" class="mini-btn" aria-expanded="true">Sembunyi</button>
+    </div>
+
+    <p id="dock-caption" class="story-caption"></p>
+
+    <div class="story-controls">
+      <div class="hud-group">
+        <button type="button" id="btn-voice-toggle" class="mini-btn mini-btn--primary">Dengar Cerita</button>
+        <button type="button" id="btn-voice-replay" class="mini-btn">Main Semula Suara</button>
+      </div>
+      <span id="dock-hint" class="story-hint"></span>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       NATIVE MODAL DIALOGS (Pre-Scan Narrator Voice Picker & Guide + Camera Error)
+       ===================================================================== -->
+  <dialog id="guide-dialog" closedby="any" aria-labelledby="guide-dialog-title">
+    <h1 id="guide-dialog-title" class="dialog-title" data-i18n="guideDialogTitle">Pilih Suara &amp; Panduan AR</h1>
+
+    <fieldset class="dialog-voice-fieldset">
+      <legend class="dialog-voice-legend" data-i18n="dialogVoiceTitle">Pilih Suara Pencerita</legend>
+      <div class="dialog-voice-grid">
+        <label class="dialog-voice-card">
+          <input type="radio" name="pre-scan-voice" value="ms" checked>
+          <span class="dialog-voice-body">
+            <strong>Bahasa Melayu (BM)</strong>
+            <small>Suara pencerita Bahasa Melayu</small>
+          </span>
+        </label>
+        <label class="dialog-voice-card">
+          <input type="radio" name="pre-scan-voice" value="en">
+          <span class="dialog-voice-body">
+            <strong>English (EN)</strong>
+            <small>English storyteller voice</small>
+          </span>
+        </label>
+        <label class="dialog-voice-card">
+          <input type="radio" name="pre-scan-voice" value="sg">
+          <span class="dialog-voice-body">
+            <strong>Bahasa Sungai</strong>
+            <small>Suara warisan Orang Sungai Kinabatangan</small>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <ol class="guide-tips">
+      <li data-i18n="guideTip1">Pastikan pencahayaan terang dan elakkan silau kuat pada kertas buku.</li>
+      <li data-i18n="guideTip2">Pegang telefon 25–35 cm di atas halaman buku — model 3D akan muncul tepat di atas ilustrasi.</li>
+      <li data-i18n="guideTip3">Seret 1 jari untuk putar 360°, cubit 2 jari untuk besarkan atau kecilkan dunia 3D!</li>
+      <li data-i18n="guideTip4">Tukar suara BM / EN / Bahasa Sungai pada bila-bila masa di bahagian atas skrin.</li>
+    </ol>
+
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="close" class="btn btn-ghost" data-i18n="close">Tutup</button>
+      <button type="submit" value="start-ar" id="guide-btn-proceed" class="btn btn-primary" autofocus data-i18n="guideContinue">
+        Mula Kamera AR Sekarang
+      </button>
+    </form>
+  </dialog>
+
+  <dialog id="camera-error-dialog" closedby="any" aria-labelledby="cam-error-title">
+    <h1 id="cam-error-title" class="dialog-title" data-i18n="camErrorTitle">Kamera Tidak Dapat Dibuka</h1>
+    <p id="cam-error-body" data-i18n="camErrorBody">
+      Pastikan kebenaran kamera dibenarkan dalam Chrome (Android) atau Safari (iOS) dan laman dibuka melalui HTTPS. Anda masih boleh menikmati semua 12 model 3D melalui mod Teroka Dunia 3D!
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="close" class="btn btn-ghost" data-i18n="close">Tutup</button>
+      <button type="submit" value="explorer" class="btn btn-secondary" autofocus data-i18n="openExplorerFallback">
+        Buka Teroka Dunia 3D
+      </button>
+    </form>
+  </dialog>
+
+  <!-- Centralized Polite Live Region -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
